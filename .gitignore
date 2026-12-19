@@ -1,0 +1,5 @@
+*.unaligned.apk
+_work/
+tools/
+*.keystore
+*.log

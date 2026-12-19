@@ -1,0 +1,248 @@
+diff --git a/smali_classes2/dev/cobalt/util/JavaSwitches.smali b/smali_classes2/dev/cobalt/util/JavaSwitches.smali
+index 22b44e4..86432a2 100644
+--- a/smali_classes2/dev/cobalt/util/JavaSwitches.smali	
++++ b/smali_classes2/dev/cobalt/util/JavaSwitches.smali	
+@@ -30,11 +30,11 @@
+ 
+ .field public static final DEFAULT_FORCE_DEVICE_SCALE_FACTOR:Ljava/lang/String; = "1"
+ 
+-.field public static final DEFAULT_FORCE_GPU_MEM_AVAILABLE_MB:Ljava/lang/String; = "64"
++.field public static final DEFAULT_FORCE_GPU_MEM_AVAILABLE_MB:Ljava/lang/String; = "32"
+ 
+-.field public static final DEFAULT_INITIAL_OLD_SPACE_SIZE:Ljava/lang/String; = "64"
++.field public static final DEFAULT_INITIAL_OLD_SPACE_SIZE:Ljava/lang/String; = "32"
+ 
+-.field public static final DEFAULT_MAX_OLD_SPACE_SIZE:Ljava/lang/String; = "512"
++.field public static final DEFAULT_MAX_OLD_SPACE_SIZE:Ljava/lang/String; = "160"
+ 
+ .field public static final DEFER_V8_CODE_CACHE_WRITE:Ljava/lang/String; = "DeferV8CodeCacheWrite"
+ 
+@@ -166,13 +166,13 @@
+     if-nez v1, :cond_0
+ 
+     .line 295
+-    const-string v1, "--force-gpu-mem-available-mb=64"
++    const-string v1, "--force-gpu-mem-available-mb=32"
+ 
+     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+     .line 297
+     :cond_0
+-    const-string v1, "--js-flags=--initial-old-space-size=64;--max-old-space-size=512"
++    const-string v1, "--js-flags=--initial-old-space-size=32;--max-old-space-size=160"
+ 
+     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+@@ -423,7 +423,7 @@
+ 
+     .line 350
+     :cond_6
+-    const-string v5, "--initial-old-space-size=64"
++    const-string v5, "--initial-old-space-size=32"
+ 
+     invoke-virtual {v2, v5}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+@@ -479,7 +479,7 @@
+ 
+     .line 361
+     :cond_8
+-    const-string v6, "--max-old-space-size=512"
++    const-string v6, "--max-old-space-size=160"
+ 
+     invoke-virtual {v2, v6}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+@@ -548,7 +548,7 @@
+     if-nez v7, :cond_a
+ 
+     .line 369
+-    const-string v7, "--force-gpu-mem-available-mb=64"
++    const-string v7, "--force-gpu-mem-available-mb=32"
+ 
+     invoke-interface {v1, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+diff --git a/smali_classes2/dev/cobalt/coat/CommandLineOverrideHelper.smali b/smali_classes2/dev/cobalt/coat/CommandLineOverrideHelper.smali
+index 136f475..fbdc288 100644
+--- a/smali_classes2/dev/cobalt/coat/CommandLineOverrideHelper.smali	
++++ b/smali_classes2/dev/cobalt/coat/CommandLineOverrideHelper.smali	
+@@ -81,7 +81,43 @@
+     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+     .line 56
+-    const-string v1, "--num-raster-threads=2"
++    const-string v1, "--num-raster-threads=1"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--max-http-cache-size=12582912"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--cc-image-cache-limit-mbs=8"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--cc-image-cache-limit-items=96"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--decoded-image-working-set-budget-bytes=8388608"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--disable-gpu-memory-buffer-compositor-resources"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--enable-scaling-clipped-images"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--allow-critical-memory-pressure-handling-in-foreground"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--defer-v8-code-cache-write"
++
++    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    const-string v1, "--enable-h5vcc-settings=user_agent_override=Mozilla/5.0 (Linux, Android 10) Cobalt/25.lts.30.1034958-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/15, Sony_ATV_sdm845_13140765/52.1.C.0.268 (KDDI, SOV38) com.google.android.youtube.tv/5.30.301"
+ 
+     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+@@ -149,6 +185,14 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
++    const-string v1, "LessAggressiveParkableString"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "EnablePerfettoSystemTracing"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
+     .line 125
+     return-object v0
+ .end method
+@@ -170,7 +214,7 @@
+     invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+     .line 87
+-    const-string v1, "LimitImageDecodeCacheSize:mb/24"
++    const-string v1, "LimitImageDecodeCacheSize:mb/8"
+ 
+     invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+@@ -180,7 +224,27 @@
+     invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+     .line 92
+-    const-string v1, "SmallerInterestArea"
++    const-string v1, "SmallerInterestArea:size_in_pixels/2048/reclaim_delay_s/8"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "EvictMemoryCacheOnCriticalMemoryPressure"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "CobaltEnableModerateMemoryPressure"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "CobaltMemoryPressureCooldown:cooldown-seconds/5"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "AreaBasedVideoBufferBudget"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "CobaltMmapFontCache"
+ 
+     invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+@@ -220,7 +284,11 @@
+ 
+     .line 73
+     .local v0, "paramOverrides":Ljava/util/StringJoiner;
+-    const-string v1, "--no-decommit-pooled-pages"
++    const-string v1, "--flush-bytecode"
++
++    invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
++
++    const-string v1, "--bytecode-old-time=15"
+ 
+     invoke-virtual {v0, v1}, Ljava/util/StringJoiner;->add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;
+ 
+diff --git a/smali_classes2/dev/cobalt/coat/CobaltActivity.smali b/smali_classes2/dev/cobalt/coat/CobaltActivity.smali
+index 47cb605..8766b62 100644
+--- a/smali_classes2/dev/cobalt/coat/CobaltActivity.smali	
++++ b/smali_classes2/dev/cobalt/coat/CobaltActivity.smali	
+@@ -576,46 +576,6 @@
+ 
+     .line 165
+     :cond_1
+-    const-string v1, "cobalt.ENABLE_FEATURES"
+-
+-    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 166
+-    .local v1, "enableFeatures":Ljava/lang/String;
+-    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v2
+-
+-    if-eqz v2, :cond_2
+-
+-    .line 167
+-    return-void
+-
+-    .line 173
+-    :cond_2
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v3, "--enable-features="
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+-
+-    .line 174
+     return-void
+ .end method
+ 
+diff --git a/smali_classes2/dev/cobalt/coat/AdvertisingId.smali b/smali_classes2/dev/cobalt/coat/AdvertisingId.smali
+index 42ba9f3..d2677ed 100644
+--- a/smali_classes2/dev/cobalt/coat/AdvertisingId.smali	
++++ b/smali_classes2/dev/cobalt/coat/AdvertisingId.smali	
+@@ -322,16 +322,6 @@
+ .method public refresh()V
+     .locals 2
+ 
+-    .line 52
+-    iget-object v0, p0, Ldev/cobalt/coat/AdvertisingId;->mSingleThreadExecutor:Ljava/util/concurrent/ExecutorService;
+-
+-    new-instance v1, Ldev/cobalt/coat/AdvertisingId$$ExternalSyntheticLambda0;
+-
+-    invoke-direct {v1, p0}, Ldev/cobalt/coat/AdvertisingId$$ExternalSyntheticLambda0;-><init>(Ldev/cobalt/coat/AdvertisingId;)V
+-
+-    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+-
+-    .line 67
+     return-void
+ .end method
