@@ -1,6 +1,6 @@
 # TizenTube Cobalt — Low-RAM Edition (`armeabi-v7a`)
 
-A tuned build of **[TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt)** (`v2.0.3`, 32-bit `armeabi-v7a`) optimized for **512 MB – 1 GB RAM Android TVs** (tested on a 475 MB usable RAM Hisilicon `Hi3751` Android 9 TV).
+A tuned build of **[TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt)** (`v2.0.3`, 32-bit `armeabi-v7a`) optimized for **Foxsky & 512 MB – 1 GB RAM Android TVs** (tested on a 475 MB usable RAM Foxsky `Hi3751` Android 9 TV).
 
 > **Download APK:** Grab [`TizenTube-Cobalt-v2.0.3-LowRAM-arm.apk`](https://github.com/TANUJDHAMA/tizentube-cobalt-lowram/releases/latest) from **[GitHub Releases](https://github.com/TANUJDHAMA/tizentube-cobalt-lowram/releases)** or directly from [`prebuilt/TizenTube-Cobalt-v2.0.3-LowRAM-arm.apk`](prebuilt/TizenTube-Cobalt-v2.0.3-LowRAM-arm.apk).
 
@@ -35,7 +35,7 @@ A tuned build of **[TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt)
 
 ---
 
-## Measured Before vs. After (on `475 MB` Hi3751 Android 9 TV)
+## Measured Before vs. After (on Foxsky `475 MB` Hi3751 Android 9 TV)
 
 | Metric (`dumpsys meminfo`) | Stock `v2.0.3` (idle UI) | Low-RAM `v2.0.3` (cold load) | Low-RAM `v2.0.3` (after active `1080p` VP9 + UI) |
 |---|---|---|---|
@@ -57,7 +57,7 @@ adb install prebuilt\TizenTube-Cobalt-v2.0.3-LowRAM-arm.apk
 adb shell cmd package compile -m speed-profile -f io.gh.reisxd.tizentube.cobalt
 ```
 
-If you are running on a **512 MB Hisilicon `Hi3751` TV**, also check **[hisilicon-appletv-tv](https://github.com/TANUJDHAMA/hisilicon-appletv-tv)** (`scripts/tune-ram.ps1`) for OS-level `topapp` cgroup (`170M` → `320M`), `zRAM`, and `minfree` tuning.
+If you are running on a **Foxsky 512 MB (`Hi3751`) TV**, also check **[foxsky-appletv-tv](https://github.com/TANUJDHAMA/foxsky-appletv-tv)** (`scripts/tune-ram.ps1`) for OS-level `topapp` cgroup (`170M` → `320M`), `zRAM`, and `minfree` tuning.
 
 ---
 
